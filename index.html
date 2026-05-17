@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sparrow &amp; Salt — Neighbourhood Bistro, Lisboa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Work+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #EDE4D3;
+      --ink: #2A2A1F;
+      --ink-mid: #5a5848;
+      --ink-light: #8a8676;
+      --terra: #C5572B;
+      --rule: #c8bfaa;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── LAYOUT ────────────────────────────────────────── */
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .container--narrow {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 0;
+    }
+
+    /* ── NAVIGATION ────────────────────────────────────── */
+
+    .nav {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 0;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(1.2rem, 3vw, 2.2rem);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-mid);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--terra); }
+
+    .nav-phone {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── MASTHEAD ──────────────────────────────────────── */
+
+    .masthead {
+      text-align: center;
+      padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 5rem);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead-eyebrow {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 1.4rem;
+    }
+
+    .masthead-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 9vw, 7rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .masthead-name .accent { color: var(--terra); }
+
+    .masthead-rule {
+      width: 40px;
+      border: none;
+      border-top: 1px solid var(--terra);
+      margin: 1.8rem auto;
+    }
+
+    .masthead-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: var(--ink-mid);
+      letter-spacing: 0.01em;
+    }
+
+    /* ── STORY ─────────────────────────────────────────── */
+
+    .story {
+      padding: clamp(3rem, 7vw, 6rem) 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 680px) {
+      .story-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: start;
+      }
+    }
+
+    .story-label {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 1.4rem;
+    }
+
+    .story-text p {
+      font-size: clamp(0.92rem, 1.8vw, 1rem);
+      color: var(--ink);
+      max-width: 52ch;
+    }
+
+    .story-text p + p { margin-top: 1.1em; }
+
+    .story-aside {
+      padding-top: 0.2rem;
+    }
+
+    .story-aside-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: var(--ink);
+    }
+
+    .story-aside p {
+      font-size: clamp(0.88rem, 1.6vw, 0.95rem);
+      color: var(--ink-mid);
+    }
+
+    .story-aside p + p { margin-top: 0.8em; }
+
+    /* ── MENU ──────────────────────────────────────────── */
+
+    .menu {
+      padding: clamp(3rem, 7vw, 6rem) 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .section-label {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .menu-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.88rem, 1.8vw, 1rem);
+      color: var(--ink-light);
+      margin-top: 0.7rem;
+    }
+
+    .menu-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    @media (min-width: 700px) {
+      .menu-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .menu-group { }
+
+    .menu-group-title {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terra);
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-item:last-child { margin-bottom: 0; }
+
+    .menu-item-body { flex: 1; min-width: 0; }
+
+    .menu-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2vw, 1.12rem);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.18rem;
+      letter-spacing: 0.005em;
+    }
+
+    .menu-item-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.85rem, 1.6vw, 0.92rem);
+      color: var(--ink-mid);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .menu-item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-mid);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-full-width {
+      grid-column: 1 / -1;
+      max-width: 440px;
+    }
+
+    /* ── SPACE ─────────────────────────────────────────── */
+
+    .space {
+      padding: clamp(3rem, 7vw, 6rem) 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .space-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    @media (min-width: 680px) {
+      .space-grid {
+        grid-template-columns: 1.3fr 1fr;
+      }
+    }
+
+    .space-text p {
+      font-size: clamp(0.92rem, 1.8vw, 1rem);
+      max-width: 52ch;
+    }
+
+    .floor-plan-figure {
+      border: 1px solid var(--rule);
+      padding: 1.5rem;
+    }
+
+    .floor-plan-caption {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* ── FIND US ───────────────────────────────────────── */
+
+    .find-us {
+      padding: clamp(3rem, 7vw, 6rem) 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .find-us-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    @media (min-width: 680px) {
+      .find-us-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .find-us-block-label {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 1.1rem;
+    }
+
+    .hours-table {
+      font-size: clamp(0.88rem, 1.7vw, 0.94rem);
+      line-height: 1.6;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hours-row:first-child { border-top: 1px solid var(--rule); }
+
+    .hours-day { color: var(--ink); }
+    .hours-time { color: var(--ink-mid); text-align: right; }
+
+    .contact-block {
+      font-size: clamp(0.88rem, 1.7vw, 0.94rem);
+      line-height: 1.8;
+    }
+
+    .contact-phone {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      display: block;
+      color: var(--ink);
+      text-decoration: none;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-phone:hover { color: var(--terra); }
+
+    .contact-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.85rem, 1.6vw, 0.92rem);
+      color: var(--ink-light);
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+
+    .contact-address {
+      margin-top: 1.5rem;
+      color: var(--ink-mid);
+      font-size: clamp(0.88rem, 1.7vw, 0.94rem);
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ────────────────────────────────────────── */
+
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: clamp(1.8rem, 4vw, 3rem) 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .footer-details {
+      font-size: 0.78rem;
+      color: var(--ink-light);
+      letter-spacing: 0.04em;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.5rem;
+    }
+
+    .footer-instagram {
+      color: var(--ink-mid);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-instagram:hover { color: var(--terra); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <ul class="nav-links">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#space">The Room</a></li>
+          <li><a href="#find-us">Find Us</a></li>
+        </ul>
+        <a href="tel:+351210000000" class="nav-phone">+351 21 000 0000</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="container">
+      <p class="masthead-eyebrow">Lisboa · Since 2022</p>
+      <h1 class="masthead-name"><span class="accent">Sparrow</span> &amp; Salt</h1>
+      <hr class="masthead-rule">
+      <p class="masthead-tagline">small kitchen, seasonal menu, two friends cooking</p>
+    </div>
+  </header>
+
+  <!-- STORY -->
+  <section class="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text">
+          <p class="story-label">Our Story</p>
+          <p>Ana and João cooked together for six years at a restaurant in the Bairro Alto — the kind of place where the menu never changed and the fridge was always full. When that kitchen closed, quietly, in the way restaurants close, they didn't look for other jobs. They found a narrow hardware shop on this street, still smelling faintly of linseed oil, and negotiated a lease with the landlord's wife, who made them promise to keep the wooden shelves.</p>
+          <p>They opened in February. Twenty-eight seats. A menu written on a board that changes every Tuesday. The cooking is mostly vegetables — what's good at the Saturday market, what João's mother sends from her garden when she has too much of something. One fish, from a man who texts João on Tuesday mornings. One meat. Everything made from scratch each day.</p>
+        </div>
+
+        <div class="story-aside">
+          <p class="story-label">&nbsp;</p>
+          <p class="story-aside-heading">What we cook</p>
+          <p>Seasonal Mediterranean food, leaning towards vegetables. The figs come from a woman who drives in from Setúbal on Saturdays. The mackerel comes when it's right. The lamb shoulder goes in from nine in the morning.</p>
+          <p style="margin-top: 1.1em;">We change the menu every Tuesday. If you have a question about what's on today, call us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="container">
+
+      <div class="menu-header">
+        <p class="section-label">Seasonal Menu</p>
+        <h2 class="section-title">The Menu</h2>
+        <p class="menu-note">Changes every Tuesday &mdash; ask what is good today</p>
+      </div>
+
+      <div class="menu-columns">
+
+        <!-- To Start -->
+        <div class="menu-group">
+          <div class="menu-group-title">To Start</div>
+
+          <div class="menu-item">
+            <div class="menu-item-body">
+              <span class="menu-item-name">Figs, labneh, sumac oil</span>
+              <span class="menu-item-desc">From Setúbal, with strained yogurt and a red oil.</span>
+            </div>
+            <span class="menu-item-price">€ 9</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-body">
+              <span class="menu-item-name">Chickpea soup, lemon, parsley oil</span>
+              <span class="menu-item-desc">Thick. Made every morning. When it's cold, thicker.</span>
+            </div>
+            <span class="menu-item-price">€ 7</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-body">
+              <span class="menu-item-name">Grilled bread, anchovy butter</span>
+              <span class="menu-item-desc">Not complicated. Very good.</span>
+            </div>
+            <span class="menu-item-price">€ 5</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-body">
+              <span class="menu-item-name">Courgette fritters, herb yogurt</span>
+              <span class="menu-item-desc">Market courgettes, fried until they buckle at the edges.</span>
+            </div>
+            <span class="menu-item-price">€ 8</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-body">
+              <span class="menu-item-name">Beet, walnut, aged goat's cheese</span>
+              <span class="menu-item-desc">Roasted slow, dressed while warm, served at room temperature.</span>
+            </div>
+            <span class="menu-item-price">€ 9</span>
+          </div>
+        </div>
+
+        <!-- To Finish -->
+        <div class="menu-group">
+          <div class="menu-group-title">To Finish</div>
+
+          <div class="menu-item">
+            <div class="menu-item-body">
+              <span class="menu-item-name">Olive oil cake, crème fraîche</span>
+              <span class="menu-item-desc">No chocolate. No berries. Just this.</span>
+            </div>
+            <span class="menu-item-price">€ 7</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-body">
+              <span class="menu-item-name">Custard flan, dark caramel, sea salt</span>
+              <span class="menu-item-desc">Ana makes it in the morning. Today it is vanilla.</span>
+            </div>
+            <span class="menu-item-price">€ 7</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-body">
+              <span class="menu-item-name">Cheese, membrillo, walnuts</span>
+              <span class="menu-item-desc">Two or three pieces. Whatever is good this week.</span>
+            </div>
+            <span class="menu-item-price">€ 10</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-body">
+              <span class="menu-item-name">Poached pear, cardamom</span>
+              <span class="menu-item-desc">From the tree in João's mother's garden, when they're ready.</span>
+            </div>
+            <span class="menu-item-price">€ 8</span>
+          </div>
+        </div>
+
+        <!-- Mains: full width -->
+        <div class="menu-group menu-full-width" style="max-width:100%">
+          <div class="menu-group-title">Mains</div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 clamp(2rem, 5vw, 4rem);">
+
+            <div class="menu-item">
+              <div class="menu-item-body">
+                <span class="menu-item-name">Mackerel, braised fennel, preserved lemon</span>
+                <span class="menu-item-desc">The one fish. Changes when the market does.</span>
+              </div>
+              <span class="menu-item-price">€ 19</span>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-body">
+                <span class="menu-item-name">Slow lamb shoulder, white beans, rosemary</span>
+                <span class="menu-item-desc">The one meat. Cooked from morning. Pulled at the table.</span>
+              </div>
+              <span class="menu-item-price">€ 24</span>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-body">
+                <span class="menu-item-name">Roasted celeriac, brown butter, capers</span>
+                <span class="menu-item-desc">A whole head, blackened at the edges. More interesting than it sounds.</span>
+              </div>
+              <span class="menu-item-price">€ 16</span>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-body">
+                <span class="menu-item-name">Tomato, stale bread, summer herbs</span>
+                <span class="menu-item-desc">We call it panzanella but it isn't quite. Only in summer.</span>
+              </div>
+              <span class="menu-item-price">€ 13</span>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-body">
+                <span class="menu-item-name">Leek gratin, cream, gruyère</span>
+                <span class="menu-item-desc">As simple as it sounds.</span>
+              </div>
+              <span class="menu-item-price">€ 14</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /menu-columns -->
+    </div>
+  </section>
+
+  <!-- THE SPACE -->
+  <section class="space" id="space">
+    <div class="container">
+      <div class="space-grid">
+        <div class="space-text">
+          <p class="story-label">The Room</p>
+          <p>Twenty-eight seats in a room that used to sell nails and sandpaper. The wooden shelving is still there — now it holds wine and a few plants that survive despite us. There is an open kitchen at the back, so you can watch things happen, and sometimes go wrong and then go right.</p>
+          <p style="margin-top: 1.1em;">A long communal table runs down the middle — eight seats, good for lunch. One window onto the street. The afternoon light through it is the best thing about the room. We keep it quiet in here — no playlist, just kitchen noise.</p>
+        </div>
+
+        <!-- Clean floor plan -->
+        <figure class="floor-plan-figure">
+          <svg viewBox="0 0 240 200" fill="none" stroke="var(--ink)"
+               stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+               aria-label="Floor plan of Sparrow and Salt" style="width:100%; display:block;">
+
+            <!-- Room outline -->
+            <rect x="10" y="10" width="220" height="180"/>
+
+            <!-- Kitchen -->
+            <rect x="152" y="110" width="78" height="80"/>
+            <text x="168" y="153" font-family="'Work Sans', sans-serif" font-size="8"
+                  fill="var(--ink-light)" stroke="none" letter-spacing="0.08em"
+                  text-anchor="middle" dominant-baseline="middle"
+                  transform="translate(191,153) translate(-191,-153)">KITCHEN</text>
+            <text x="191" y="153" font-family="'Work Sans', sans-serif" font-size="7"
+                  fill="var(--ink-light)" stroke="none" letter-spacing="0.1em">KITCHEN</text>
+
+            <!-- Pass counter (vertical line with gap) -->
+            <line x1="152" y1="110" x2="152" y2="148" stroke-dasharray="3,2"/>
+            <line x1="152" y1="154" x2="152" y2="190"/>
+
+            <!-- Communal table -->
+            <rect x="48" y="80" width="90" height="32"/>
+            <text x="93" y="99" font-family="'Work Sans', sans-serif" font-size="6.5"
+                  fill="var(--ink-light)" stroke="none" letter-spacing="0.08em"
+                  text-anchor="middle">COMMUNAL TABLE</text>
+
+            <!-- Small tables — top row -->
+            <rect x="20" y="22" width="24" height="20"/>
+            <rect x="52" y="22" width="24" height="20"/>
+            <rect x="84" y="22" width="24" height="20"/>
+
+            <!-- Small tables — left side -->
+            <rect x="20" y="120" width="24" height="20"/>
+            <rect x="20" y="150" width="24" height="20"/>
+
+            <!-- Window — left wall -->
+            <line x1="10" y1="50" x2="10" y2="75" stroke="var(--terra)" stroke-width="2"/>
+            <text x="15" y="66" font-family="'Work Sans', sans-serif" font-size="6"
+                  fill="var(--ink-light)" stroke="none" letter-spacing="0.06em"
+                  transform="rotate(-90, 15, 66)">WINDOW</text>
+
+            <!-- Door -->
+            <line x1="110" y1="190" x2="140" y2="190" stroke="var(--cream)" stroke-width="2"/>
+            <line x1="110" y1="190" x2="110" y2="186"/>
+            <line x1="140" y1="190" x2="140" y2="186"/>
+            <path d="M 110,190 C 110,176 130,172 140,190" stroke-dasharray="2,2"/>
+
+            <!-- Shelves label -->
+            <text x="158" y="28" font-family="'Work Sans', sans-serif" font-size="6"
+                  fill="var(--ink-light)" stroke="none" letter-spacing="0.08em">SHELVES / WINE</text>
+
+          </svg>
+          <p class="floor-plan-caption">28 seats &mdash; open kitchen &mdash; communal table</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIND US -->
+  <section class="find-us" id="find-us">
+    <div class="container">
+
+      <div style="margin-bottom: clamp(2rem, 5vw, 3.5rem);">
+        <p class="section-label">Visit Us</p>
+        <h2 class="section-title">Hours &amp; Finding Us</h2>
+      </div>
+
+      <div class="find-us-grid">
+
+        <!-- Hours -->
+        <div>
+          <p class="find-us-block-label">Opening Hours</p>
+          <div class="hours-table">
+            <div class="hours-row">
+              <span class="hours-day">Tuesday – Friday</span>
+              <span class="hours-time">12:30 – 15:00<br>19:00 – 22:30</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Saturday</span>
+              <span class="hours-time">12:30 – 16:00<br>19:00 – 23:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Sunday</span>
+              <span class="hours-time">12:30 – 16:00<br><em style="color:var(--ink-light);font-style:italic;font-size:0.85em">lunch only</em></span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Monday</span>
+              <span class="hours-time" style="color:var(--ink-light)">Closed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-block">
+          <p class="find-us-block-label">Reservations</p>
+          <a href="tel:+351210000000" class="contact-phone">+351 21 000 0000</a>
+          <p class="contact-note">Reservations by phone only. We don't do online bookings &mdash; call us and we'll sort it out.</p>
+          <div class="contact-address">
+            Rua do Século 48<br>
+            1200-433 Lisboa
+          </div>
+        </div>
+
+        <!-- Getting here -->
+        <div>
+          <p class="find-us-block-label">Getting Here</p>
+          <p style="font-size: clamp(0.88rem, 1.7vw, 0.94rem); color: var(--ink-mid); line-height: 1.75;">
+            We are on Rua do Século, close to the junction with Calçada do Combro. The nearest Metro is Rato (Blue Line), around ten minutes on foot through the Príncipe Real neighbourhood. There is limited street parking on weekday evenings.
+          </p>
+          <p style="font-size: clamp(0.88rem, 1.7vw, 0.94rem); color: var(--ink-mid); margin-top: 0.9em; line-height: 1.75;">
+            If you are lost, call us.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <span class="footer-name">Sparrow &amp; Salt</span>
+        </div>
+        <div class="footer-details">
+          <span>Rua do Século 48, Lisboa</span>
+          <span>+351 21 000 0000</span>
+          <a href="#" class="footer-instagram">@sparrowandsalt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
